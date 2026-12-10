@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#15120e" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icone-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="./icone-180.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Setlist" />
+    <title>Smoke Eaters · ToneX &amp; setlists</title>
+    <script type="module" crossorigin src="./assets/index-DFSSK4I4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DEh9M2nU.css">
+  </head>
+  <body>
+    <div id="loading" class="wrap" style="padding-top: 40px; color: var(--muted)">Chargement…</div>
+
+    <div id="setView" hidden>
+      <header class="set-head">
+        <div class="wrap">
+          <nav class="tabs" aria-label="Pages"></nav>
+          <div class="row">
+            <h1>Setlist</h1>
+            <button class="btn-add edit-only" id="addBtn" aria-label="Ajouter un morceau">＋ Titre</button>
+            <button class="btn-amber" id="playBtn">Scène ▸</button>
+          </div>
+          <div class="setbar">
+            <label class="sr-only" for="setSel">Setlist affichée</label>
+            <select class="in setsel" id="setSel"></select>
+            <button type="button" class="ghost sm edit-only" id="setEdit">Modifier</button>
+            <button type="button" class="ghost sm edit-only" id="setNew" aria-label="Nouvelle setlist">＋ Setlist</button>
+          </div>
+          <div class="meta"><span id="meta"></span><span class="sync"><i></i><span></span></span></div>
+          <div class="seg gsel" role="group" aria-label="Guitare"></div>
+          <div class="trim" id="trim"></div>
+          <div class="banner-slot"></div>
+        </div>
+      </header>
+      <main class="wrap">
+        <div id="setPanel"></div>
+        <div class="legend" id="legend"></div>
+        <ol class="list" id="list"></ol>
+        <div id="outBlock"></div>
+        <div class="foot" id="foot"><button type="button" class="ghost pdf" id="pdfBtn">Fiche PDF à imprimer</button><button type="button" class="ghost pdf" id="bandPdfBtn">Setlist pour le groupe (PDF)</button><button type="button" class="ghost pdf" id="arrPdfBtn" title="Arrangements des morceaux du set, avec seulement « ma partie » (choisie dans Morceaux)">Arrangements, ma partie (PDF)</button><span id="footHint">Touche un morceau pour le modifier. Glisse ⋮⋮ pour le déplacer, le rond le retire du set ou l'y remet.</span></div>
+      </main>
+    </div>
+
+    <div id="songsView" hidden>
+      <header class="set-head">
+        <div class="wrap">
+          <nav class="tabs" aria-label="Pages"></nav>
+          <div class="row"><h1>Morceaux</h1></div>
+          <div class="meta"><span id="songsMeta"></span><span class="sync"><i></i><span></span></span></div>
+          <div class="seg gsel" role="group" aria-label="Guitare"></div>
+          <div class="banner-slot"></div>
+        </div>
+      </header>
+      <main class="wrap book" id="songsBody"></main>
+    </div>
+
+    <div id="groupView" hidden>
+      <header class="set-head">
+        <div class="wrap">
+          <nav class="tabs" aria-label="Pages"></nav>
+          <div class="row"><h1>Groupe</h1></div>
+          <div class="meta"><span id="groupMeta"></span><span class="sync"><i></i><span></span></span></div>
+          <div class="banner-slot"></div>
+        </div>
+      </header>
+      <main class="wrap book" id="groupBody"></main>
+    </div>
+
+    <div id="presetsView" hidden>
+      <header class="set-head">
+        <div class="wrap">
+          <nav class="tabs" aria-label="Pages"></nav>
+          <div class="row"><h1>Réglages</h1></div>
+          <div class="meta"><span id="presetsMeta"></span><span class="sync"><i></i><span></span></span></div>
+          <div class="seg gsel" role="group" aria-label="Guitare"></div>
+          <div class="banner-slot"></div>
+        </div>
+      </header>
+      <main class="wrap book" id="presetsBody"></main>
+    </div>
+
+    <div id="pedalView" hidden>
+      <header class="set-head">
+        <div class="wrap">
+          <nav class="tabs" aria-label="Pages"></nav>
+          <div class="row"><h1>Pédale</h1></div>
+          <div class="meta"><span id="pedalMeta"></span><span class="sync"><i></i><span></span></span></div>
+          <div class="banner-slot"></div>
+        </div>
+      </header>
+      <main class="wrap book pedal" id="pedalBody"></main>
+    </div>
+
+    <div id="editor" hidden>
+      <header class="ed-top">
+        <div class="wrap row">
+          <button class="link" id="edCancel">Annuler</button>
+          <h2 id="edTitle">Morceau</h2>
+          <button class="btn-amber" id="edSave">OK</button>
+        </div>
+      </header>
+      <main class="wrap ed-body" id="edBody"></main>
+    </div>
+
+    <div id="stage" hidden>
+      <div class="wrap stage-top">
+        <button class="back" id="backBtn">‹ Set</button>
+        <button class="back edit-only" id="editCur">Modifier</button>
+        <div class="pos" id="pos"></div>
+      </div>
+      <div class="wrap stage-tools" id="stageTools"></div>
+      <div class="wrap stage-body" id="stageBody"></div>
+      <nav class="navbar">
+        <div class="in2">
+          <button class="prev" id="prevBtn">‹ Préc.</button>
+          <button class="nxt" id="nextBtn">Suivant ›</button>
+        </div>
+      </nav>
+    </div>
+
+  </body>
+</html>
