@@ -1,0 +1,22 @@
+# Réveil de la base du groupe (Supabase gratuit se met en pause après 7 jours sans visite).
+# Écrit par l'appli Setlist à chaque publication : ne pas modifier ici.
+name: Réveil de la base du groupe
+on:
+  schedule:
+    - cron: "23 7 */3 * *"
+  workflow_dispatch:
+permissions:
+  actions: write
+jobs:
+  reveil:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Garder ce réveil actif (GitHub le coupe après 60 jours sans publication)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/reveil-base-groupe.yml/enable"
+      - name: Petite lecture de la base
+        run: >-
+          curl -sS --fail-with-body -X POST "https://ijjkzyiukqbtszaxoidd.supabase.co/rest/v1/rpc/groupe_verifier"
+          -H "apikey: sb_publishable_X8chvNJA0LNuAb_K9O0d5w_h6dKJK5c" -H "Content-Type: application/json" -d '{"p_code":"reveil"}'
